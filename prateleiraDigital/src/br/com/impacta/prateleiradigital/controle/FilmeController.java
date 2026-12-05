@@ -1,33 +1,33 @@
 package br.com.impacta.prateleiradigital.controle;
 
+import java.sql.SQLException;
+import java.util.List;
+
 import br.com.impacta.prateleiradigital.negocio.Filme;
+//import br.com.impacta.prateleiradigital.negocio.FiltroFilme;
 import br.com.impacta.prateleiradigital.persistencia.FilmeDAO;
 
+/**
+ * Representa o papel do controlador/coordenador para todos os fluxos de negócio relacionados ao filme.  
+ */
 public class FilmeController {
-
-	public Filme criarFilme(String titulo, String diretores, double nota, int duracao, int ano, String generos,
-			int numDeVotos, String url) {
-
-		Filme filme = new Filme(titulo, diretores, nota, duracao, ano, generos, numDeVotos, url);
-
-		System.out.println("Filme criado com sucesso!");
-
-		return filme;
-
+	
+	FilmeDAO filmeDAO = new FilmeDAO();
+	
+	public int cadastroDeFilme(Filme filme) throws SQLException {
+		return this.filmeDAO.insert(filme);
 	}
-
-	public Filme criarFilme(Filme filme) {
-
-		FilmeDAO fd = new FilmeDAO();
-
-		if (fd.insert(filme)) {
-			System.out.println("Filme criado com SUCESSO!");
-			return filme;
-		}
-
-		System.out.println("Ocorreu um erro ao tentar criar o FILME!");
-		return null;
-
+	
+	public List<Filme> listaDeFilmes() throws SQLException{
+		return this.filmeDAO.select();
+	}
+	
+	public int atualizaFilme (int id, Filme filme) throws SQLException {
+		return this.filmeDAO.update(id, filme);
+	}
+	
+	public int excluirFilme(int id) throws SQLException{
+		return this.filmeDAO.delete(id);
 	}
 
 }
